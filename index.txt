@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutbolPro - Tu Tienda de Fútbol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(90deg, #e63946 0%, #f77f00 50%, #06d6a0 100%);
+            padding: 20px 0;
+            box-shadow: 0 5px 30px rgba(230, 57, 70, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-3px);
+            text-shadow: 2px 5px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(22,33,62,0.8) 0%, rgba(26,26,46,0.9) 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '⚽';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.7);
+            background: linear-gradient(90deg, #06d6a0, #118ab2, #e63946);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, #e63946, #f77f00);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.4);
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(230, 57, 70, 0.6);
+        }
+
+        .showcase {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #2b2d42 0%, #1a1a2e 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(6,214,160,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .product-card:hover::before {
+            transform: rotate(45deg) scale(1.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(6, 214, 160, 0.3);
+        }
+
+        .product-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .product-card:nth-child(1) .product-icon { animation-delay: 0s; }
+        .product-card:nth-child(2) .product-icon { animation-delay: 0.3s; }
+        .product-card:nth-child(3) .product-icon { animation-delay: 0.6s; }
+        .product-card:nth-child(4) .product-icon { animation-delay: 0.9s; }
+
+        .product-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #06d6a0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card p {
+            color: #ccc;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured {
+            background: linear-gradient(135deg, #e63946 0%, #f77f00 100%);
+            margin: 80px 20px;
+            padding: 60px 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured::before {
+            content: '🏆';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .featured h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mannequin {
+            font-size: 120px;
+            animation: swing 2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.7));
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .features {
+            text-align: left;
+            max-width: 500px;
+        }
+
+        .features ul {
+            list-style: none;
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        .features li::before {
+            content: '✓ ';
+            color: #06d6a0;
+            font-weight: bold;
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .brands {
+            background: rgba(22,33,62,0.5);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .brands h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #06d6a0;
+        }
+
+        .brand-logos {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            font-size: 60px;
+            opacity: 0.8;
+        }
+
+        .brand-logos span {
+            transition: all 0.3s;
+            cursor: pointer;
+            filter: grayscale(0.5);
+        }
+
+        .brand-logos span:hover {
+            transform: scale(1.2);
+            filter: grayscale(0);
+        }
+
+        footer {
+            background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #e63946;
+        }
+
+        .social-icons {
+            font-size: 30px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons span {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-icons span:hover {
+            transform: translateY(-5px) scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .featured-content {
+                flex-direction: column;
+            }
+
+            .mannequin {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚽ FutbolPro</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Tu Pasión, Nuestro Compromiso</h1>
+        <p>Los mejores uniformes y artículos deportivos para tu equipo</p>
+        <button class="cta-button">Comprar Ahora</button>
+    </section>
+
+    <section class="showcase">
+        <h2 style="text-align: center; font-size: 36px; margin-bottom: 20px; color: #06d6a0;">Nuestros Productos</h2>
+        <div class="showcase-grid">
+            <div class="product-card">
+                <div class="product-icon">👕</div>
+                <h3>Uniformes Completos</h3>
+                <p>Camisetas oficiales de los mejores equipos del mundo. Calidad premium y diseños exclusivos.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">⚽</div>
+                <h3>Balones Profesionales</h3>
+                <p>Balones de última generación para entrenamientos y competencias oficiales.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">👟</div>
+                <h3>Tacos y Calzado</h3>
+                <p>La mejor tecnología en calzado deportivo para mejorar tu rendimiento en la cancha.</p>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🛡️</div>
+                <h3>Accesorios</h3>
+                <p>Espinilleras, guantes, bufandas y todo lo que necesitas para completar tu equipo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <h2>🏆 Outfit del Campeón</h2>
+        <div class="featured-content">
+            <div class="mannequin">🧍</div>
+            <div class="features">
+                <h3 style="font-size: 28px; margin-bottom: 20px;">Uniforme Completo Incluye:</h3>
+                <ul>
+                    <li>Camiseta de alta tecnología</li>
+                    <li>Short con diseño ergonómico</li>
+                    <li>Calcetas profesionales</li>
+                    <li>Tacos de última generación</li>
+                    <li>Espinilleras de protección</li>
+                </ul>
+                <button class="cta-button" style="margin-top: 30px;">Ver Colección</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands">
+        <h2>Marcas Oficiales</h2>
+        <div class="brand-logos">
+            <span title="Marca Premium 1">🔵</span>
+            <span title="Marca Premium 2">🔴</span>
+            <span title="Marca Premium 3">⚫</span>
+            <span title="Marca Premium 4">🟢</span>
+            <span title="Marca Premium 5">🟡</span>
+        </div>
+    </section>
+
+    <footer>
+        <h3>Síguenos en Redes Sociales</h3>
+        <div class="social-icons">
+            <span>📘</span>
+            <span>📷</span>
+            <span>🐦</span>
+            <span>▶️</span>
+        </div>
+        <p style="margin-top: 20px; color: #888;">© 2025 FutbolPro - Todos los derechos reservados</p>
+        <p style="color: #666; margin-top: 10px;">📍 Zinacantepec, México | 📞 Tel: 555-FUTBOL | ✉️ info@futbolpro.com</p>
+    </footer>
+</body>
+</html>
